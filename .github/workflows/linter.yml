@@ -6,22 +6,22 @@ jobs:
     runs-on: ubuntu-latest
     name: Checks
     steps:
-    - uses: actions/checkout@v2
-    - uses: actions/setup-python@v2
-      with:
-        python-version: '3.10.10'
-    - run: pip install --upgrade pip
-    - run: pip install "black<23" pylint mypy isort
-    - run: pip install -r requirements.txt
+      - uses: actions/checkout@v2
+      - uses: actions/setup-python@v2
+        with:
+          python-version: "3.11"
+      - run: pip install --upgrade pip
+      - run: pip install "black<23" pylint mypy isort
+      - run: pip install -r requirements.txt
 
-    - name: Test black
-      run: black -l79 --diff --check $(git ls-files 'why_predictor/*.py')
+      - name: Test black
+        run: black -l79 --diff --check $(git ls-files 'why_predictor/*.py')
 
-    - name: Test pylint
-      run: pylint $(git ls-files 'why_predictor/*.py')
+      - name: Test pylint
+        run: pylint $(git ls-files 'why_predictor/*.py')
 
-    - name: Test mypy
-      run: mypy --strict $(git ls-files 'why_predictor/*.py')
+      - name: Test mypy
+        run: mypy --strict $(git ls-files 'why_predictor/*.py')
 
-    - name: Test isort
-      run: isort -l79 -c --profile black $(git ls-files 'why_predictor/*.py')
+      - name: Test isort
+        run: isort -l79 -c --profile black $(git ls-files 'why_predictor/*.py')
